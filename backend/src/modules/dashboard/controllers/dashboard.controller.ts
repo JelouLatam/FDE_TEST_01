@@ -1,7 +1,7 @@
 import { Controller, Get, UseGuards, Request } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { DashboardService } from './dashboard.service';
+import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
+import { DashboardService } from '../services/dashboard.service';
 
 @ApiTags('Dashboard')
 @ApiBearerAuth()

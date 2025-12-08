@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CommentsService } from './comments.service';
-import { CommentsRepository } from './comments.repository';
-import { ProjectsService } from '../projects/projects.service';
+import { CommentsRepository } from '../repositories/comments.repository';
+import { ProjectsService } from '../../projects/services/projects.service';
 import { NotFoundException } from '@nestjs/common';
 
 describe('CommentsService', () => {

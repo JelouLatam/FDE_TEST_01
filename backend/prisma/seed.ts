@@ -24,7 +24,7 @@ async function main() {
   const clientPassword = await bcrypt.hash('client123', 10);
   const client = await prisma.user.create({
     data: {
-      id: '123e4567-e89b-12d3-a456-426614174000', // Matches DTO example
+      id: '123e4567-e89b-12d3-a456-426614174000',
       email: 'client@company.com',
       name: 'Client User',
       passwordHash: clientPassword,

@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ProjectsService } from './projects.service';
-import { PrismaService } from '../../prisma/prisma.service';
-import { ProjectsRepository } from './projects.repository';
+import { PrismaService } from '../../../prisma/prisma.service';
+import { ProjectsRepository } from '../repositories/projects.repository';
 import { NotFoundException } from '@nestjs/common';
 
 describe('ProjectsService', () => {
@@ -54,22 +54,28 @@ describe('ProjectsService', () => {
   });
 
   describe('findAll', () => {
-    it('should return all projects for ADMIN', async () => {
+    it('should return paginated projects for ADMIN', async () => {
       const projects = [{ id: '1', name: 'P1' }];
-      mockRepository.findAllForAdmin.mockResolvedValue(projects);
+      mockRepository.findAllForAdmin.mockResolvedValue({ projects, total: 1 });
 
-      const result = await service.findAll({ role: 'ADMIN', userId: 'admin' });
-      expect(result).toEqual(projects);
-      expect(mockRepository.findAllForAdmin).toHaveBeenCalled();
+      const result = await service.findAll({ role: 'ADMIN', userId: 'admin' }, 1, 10);
+      expect(result).toEqual({
+        data: projects,
+        meta: { total: 1, page: 1, last_page: 1 }
+      });
+      expect(mockRepository.findAllForAdmin).toHaveBeenCalledWith({ skip: 0, take: 10 });
     });
 
-    it('should return only assigned projects for CLIENT', async () => {
+    it('should return paginated assigned projects for CLIENT', async () => {
         const projects = [{ id: '1', name: 'P1' }];
-        mockRepository.findAllByClientId.mockResolvedValue(projects);
+        mockRepository.findAllByClientId.mockResolvedValue({ projects, total: 1 });
   
-        const result = await service.findAll({ role: 'CLIENT', userId: 'client-1' });
-        expect(result).toEqual(projects);
-        expect(mockRepository.findAllByClientId).toHaveBeenCalledWith('client-1');
+        const result = await service.findAll({ role: 'CLIENT', userId: 'client-1' }, 1, 10);
+        expect(result).toEqual({
+          data: projects,
+          meta: { total: 1, page: 1, last_page: 1 }
+        });
+        expect(mockRepository.findAllByClientId).toHaveBeenCalledWith('client-1', { skip: 0, take: 10 });
       });
   });
 

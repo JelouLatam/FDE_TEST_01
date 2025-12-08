@@ -1,13 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import api from '@/lib/axios';
+import { commentsService } from '@/services/comments.service';
 
 export const useComments = (projectId: string) => {
   return useQuery({
     queryKey: ['comments', projectId],
-    queryFn: async () => {
-      const { data } = await api.get(`/projects/${projectId}/comments`);
-      return data;
-    },
+    queryFn: () => commentsService.getAll(projectId),
     enabled: !!projectId,
   });
 };
@@ -16,9 +13,7 @@ export const useCreateComment = (projectId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (content: string) => {
-      await api.post(`/projects/${projectId}/comments`, { content });
-    },
+    mutationFn: (content: string) => commentsService.create(projectId, content),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['comments', projectId] });
     },

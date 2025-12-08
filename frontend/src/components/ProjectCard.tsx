@@ -17,32 +17,32 @@ export default function ProjectCard({ project, currentUserRole }: ProjectCardPro
   };
 
   return (
-    <div className="overflow-hidden rounded-lg bg-white shadow hover:shadow-md transition-shadow duration-200">
+    <div className="overflow-hidden rounded-lg bg-card shadow hover:shadow-md transition-shadow duration-200 border border-border">
       <div className="p-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-medium leading-6 text-gray-900">
+          <h3 className="text-lg font-medium leading-6 text-foreground">
             <Link href={`/projects/${project.id}`} className="hover:underline">
               {project.name}
             </Link>
           </h3>
           <span
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
-              statusColors[project.status] || 'bg-gray-100 text-gray-800'
+              statusColors[project.status] || 'bg-muted text-muted-foreground'
             }`}
           >
             {project.status}
           </span>
         </div>
-        <p className="mt-2 text-sm text-gray-500 line-clamp-2">{project.description}</p>
-        <div className="mt-4 text-xs text-gray-500">
+        <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{project.description}</p>
+        <div className="mt-4 text-xs text-muted-foreground">
           <p>Client: {project.client?.name || 'N/A'}</p>
           <p>Created: {new Date(project.createdAt).toLocaleDateString()}</p>
         </div>
       </div>
-      <div className="bg-gray-50 px-6 py-3">
+      <div className="bg-muted px-6 py-3">
         <Link
           href={`/projects/${project.id}`}
-          className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
+          className="text-sm font-medium text-primary hover:text-primary/80"
         >
           View Details
         </Link>

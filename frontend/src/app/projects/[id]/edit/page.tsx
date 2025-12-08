@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Project, Role } from '@/types';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import api from '@/lib/axios';
+import { projectsService } from '@/services/projects.service';
 
 export default function EditProjectPage() {
   const { id } = useParams();
@@ -23,7 +23,7 @@ export default function EditProjectPage() {
 
     const fetchProject = async () => {
       try {
-        const { data } = await api.get(`/projects/${id}`);
+        const data = await projectsService.getOne(id as string);
         setProject(data);
       } catch (error) {
         console.error('Failed to fetch project', error);
@@ -36,7 +36,7 @@ export default function EditProjectPage() {
   }, [id, user, authLoading, router]);
 
   const handleUpdate = async (data: any) => {
-    await api.put(`/projects/${id}`, data);
+    await projectsService.update(id as string, data);
     router.push(`/projects/${id}`);
   };
 
@@ -44,11 +44,11 @@ export default function EditProjectPage() {
   if (!project) return <div>Project not found</div>;
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-background">
       <Navbar />
       <main className="py-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold leading-tight text-gray-900 mb-8">Edit Project</h1>
+          <h1 className="text-3xl font-bold leading-tight text-foreground mb-8">Edit Project</h1>
           <ProjectForm initialData={project} onSubmit={handleUpdate} isEdit />
         </div>
       </main>

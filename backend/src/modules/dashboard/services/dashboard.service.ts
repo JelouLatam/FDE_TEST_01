@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../../prisma/prisma.service';
+
+import { DashboardRepository } from '../repositories/dashboard.repository';
 import { Role } from '@prisma/client';
 
 @Injectable()
 export class DashboardService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private dashboardRepository: DashboardRepository) {}
 
   async getStats(user: { userId: string; role: string }) {
     if (user.role === Role.ADMIN) {
@@ -14,13 +15,8 @@ export class DashboardService {
   }
 
   private async getAdminStats() {
-    const totalProjects = await this.prisma.project.count();
-    const projectsByStatus = await this.prisma.project.groupBy({
-      by: ['status'],
-      _count: {
-        status: true,
-      },
-    });
+    const totalProjects = await this.dashboardRepository.countAllProjects();
+    const projectsByStatus = await this.dashboardRepository.getProjectsStatusStats();
 
     return {
       role: 'ADMIN',
@@ -30,18 +26,10 @@ export class DashboardService {
   }
 
   private async getClientStats(userId: string) {
-    const totalProjects = await this.prisma.project.count({
-      where: { clientId: userId },
-    });
+    const totalProjects = await this.dashboardRepository.countProjectsByClientId(userId);
 
     // Provide a simple breakdown for the client too
-    const projectsByStatus = await this.prisma.project.groupBy({
-      by: ['status'],
-      where: { clientId: userId },
-      _count: {
-        status: true,
-      },
-    });
+    const projectsByStatus = await this.dashboardRepository.getProjectsStatusStatsByClientId(userId);
 
     return {
       role: 'CLIENT',

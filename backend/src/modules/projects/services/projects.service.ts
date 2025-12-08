@@ -1,7 +1,7 @@
 
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
-import { CreateProjectDto } from './dto/create-project.dto';
-import { ProjectsRepository } from './projects.repository';
+import { CreateProjectDto } from '../dto/create-project.dto';
+import { ProjectsRepository } from '../repositories/projects.repository';
 
 @Injectable()
 export class ProjectsService {
@@ -14,11 +14,26 @@ export class ProjectsService {
     });
   }
 
-  async findAll(user: { role: string; userId: string }) {
+  async findAll(user: { role: string; userId: string }, page: number = 1, limit: number = 10) {
+    const skip = (page - 1) * limit;
+    const take = limit;
+    
+    let result;
+
     if (user.role === 'ADMIN') {
-      return this.projectsRepository.findAllForAdmin();
+      result = await this.projectsRepository.findAllForAdmin({ skip, take });
+    } else {
+      result = await this.projectsRepository.findAllByClientId(user.userId, { skip, take });
     }
-    return this.projectsRepository.findAllByClientId(user.userId);
+
+    return {
+      data: result.projects,
+      meta: {
+        total: result.total,
+        page,
+        last_page: Math.ceil(result.total / limit),
+      },
+    };
   }
 
   async findOne(id: string, user: { role: string; userId: string }) {

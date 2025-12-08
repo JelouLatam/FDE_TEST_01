@@ -1,9 +1,9 @@
 import { Controller, Post, Body, Get, UseGuards, Request, Res } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { AuthService } from './auth.service';
-import { JwtAuthGuard } from './guards/jwt-auth.guard';
-import { LoginDto } from './dto/login.dto';
-import { RegisterDto } from './dto/register.dto';
+import { AuthService } from '../services/auth.service';
+import { JwtAuthGuard } from '../guards/jwt-auth.guard';
+import { LoginDto } from '../dto/login.dto';
+import { RegisterDto } from '../dto/register.dto';
 import type { Response } from 'express';
 
 @ApiTags('Auth')
@@ -57,5 +57,13 @@ export class AuthController {
   @ApiResponse({ status: 200, description: 'User profile returned.' })
   getProfile(@Request() req) {
     return req.user;
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @Get('clients')
+  @ApiOperation({ summary: 'Get all clients (Admin only)' })
+  async getClients() {
+    return this.authService.getClients();
   }
 }
