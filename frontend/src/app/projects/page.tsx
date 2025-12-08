@@ -9,7 +9,9 @@ import { useProjects } from '@/hooks/useProjects';
 
 export default function ProjectsPage() {
   const { user } = useAuth();
-  const { data: projects = [], isLoading } = useProjects();
+  const { data: response, isLoading, page, setPage } = useProjects();
+  const projects = response?.data || [];
+  const meta = response?.meta;
 
   return (
     <div className="min-h-screen bg-background">
@@ -33,11 +35,31 @@ export default function ProjectsPage() {
           ) : projects.length === 0 ? (
             <div className="text-center py-10 text-muted-foreground">No projects found.</div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project: Project) => (
-                <ProjectCard key={project.id} project={project} currentUserRole={user?.role} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {projects.map((project: Project) => (
+                  <ProjectCard key={project.id} project={project} currentUserRole={user?.role} />
+                ))}
+              </div>
+              
+              <div className="mt-8 flex justify-center gap-4 items-center">
+                <button
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={page === 1}
+                  className="px-4 py-2 text-sm font-medium border rounded-md disabled:opacity-50 hover:bg-muted"
+                >
+                  Previous
+                </button>
+                <span className="text-sm">Page {page} of {meta?.last_page || 1}</span>
+                <button
+                  onClick={() => setPage((p) => p + 1)}
+                  disabled={!meta || page >= meta.last_page}
+                  className="px-4 py-2 text-sm font-medium border rounded-md disabled:opacity-50 hover:bg-muted"
+                >
+                  Next
+                </button>
+              </div>
+            </>
           )}
         </div>
       </main>

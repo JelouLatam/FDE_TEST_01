@@ -16,22 +16,36 @@ export class ProjectsRepository {
     });
   }
 
-  async findAllForAdmin(): Promise<Project[]> {
-    return this.prisma.project.findMany({
-      include: {
-        client: {
-          select: { name: true, email: true },
+  async findAllForAdmin(options: { skip?: number; take?: number }): Promise<{ projects: Project[]; total: number }> {
+    const [projects, total] = await this.prisma.$transaction([
+      this.prisma.project.findMany({
+        include: {
+          client: {
+            select: { name: true, email: true },
+          },
         },
-      },
-      orderBy: { updatedAt: 'desc' },
-    });
+        orderBy: { updatedAt: 'desc' },
+        skip: options.skip,
+        take: options.take,
+      }),
+      this.prisma.project.count(),
+    ]);
+
+    return { projects, total };
   }
 
-  async findAllByClientId(clientId: string): Promise<Project[]> {
-    return this.prisma.project.findMany({
-      where: { clientId },
-      orderBy: { updatedAt: 'desc' },
-    });
+  async findAllByClientId(clientId: string, options: { skip?: number; take?: number }): Promise<{ projects: Project[]; total: number }> {
+    const [projects, total] = await this.prisma.$transaction([
+      this.prisma.project.findMany({
+        where: { clientId },
+        orderBy: { updatedAt: 'desc' },
+        skip: options.skip,
+        take: options.take,
+      }),
+      this.prisma.project.count({ where: { clientId } }),
+    ]);
+
+    return { projects, total };
   }
 
   async findOne(id: string): Promise<Project | null> {

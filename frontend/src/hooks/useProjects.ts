@@ -1,11 +1,17 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { projectsService } from '@/services/projects.service';
 
 export const useProjects = () => {
-  return useQuery({
-    queryKey: ['projects'],
-    queryFn: projectsService.getAll,
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+
+  const query = useQuery({
+    queryKey: ['projects', page, limit],
+    queryFn: () => projectsService.getAll(page, limit),
   });
+
+  return { ...query, page, setPage, limit, setLimit };
 };
 
 export const useProject = (id: string) => {

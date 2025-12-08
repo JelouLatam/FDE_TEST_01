@@ -45,10 +45,11 @@ describe('ProjectsController', () => {
   describe('findAll', () => {
     it('should return projects', async () => {
       const req = { user: { id: 'u1', role: 'CLIENT' } };
-      mockProjectsService.findAll.mockResolvedValue([]);
+      const expectedResult = { data: [], meta: { total: 0, page: 1, last_page: 0 } };
+      mockProjectsService.findAll.mockResolvedValue(expectedResult);
 
-      await controller.findAll(req);
-      expect(projectsService.findAll).toHaveBeenCalledWith({ id: 'u1', role: 'CLIENT', userId: 'u1' });
+      await controller.findAll(req, 1, 10);
+      expect(projectsService.findAll).toHaveBeenCalledWith({ id: 'u1', role: 'CLIENT', userId: 'u1' }, 1, 10);
     });
   });
 

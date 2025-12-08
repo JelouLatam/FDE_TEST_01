@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards, Request } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards, Request, Query, DefaultValuePipe, ParseIntPipe } from '@nestjs/common';
 import { ProjectsService } from '../services/projects.service';
 import { CreateProjectDto } from '../dto/create-project.dto';
 import { UpdateProjectDto } from '../dto/update-project.dto';
@@ -24,10 +24,14 @@ export class ProjectsController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Get all projects (Admin sees all, Client sees theirs)' })
-  findAll(@Request() req) {
+  @ApiOperation({ summary: 'Get all projects (Paginated)' })
+  findAll(
+    @Request() req,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+  ) {
     // Service expects { role: string, userId: string }
-    return this.projectsService.findAll({ ...req.user, userId: req.user.id });
+    return this.projectsService.findAll({ ...req.user, userId: req.user.id }, page, limit);
   }
 
   @Get(':id')

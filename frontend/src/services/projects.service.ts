@@ -2,8 +2,8 @@ import api from '@/lib/axios';
 import { Project } from '@/types';
 
 export const projectsService = {
-  getAll: async () => {
-    const { data } = await api.get('/projects');
+  getAll: async (page = 1, limit = 10) => {
+    const { data } = await api.get(`/projects?page=${page}&limit=${limit}`);
     return data;
   },
   getOne: async (id: string) => {
