@@ -2,7 +2,7 @@
 
 A production-ready Client Portal application engineered with **Scalability**, **Security**, and **Developer Experience** in mind. Designed to demonstrate a Forward Deployed Engineer's ability to deliver robust full-stack solutions under strict timelines.
 
-![Build Status](https://img.shields.io/github/actions/workflow/status/oscar-alatrista/fde-test-01/ci.yml?branch=main)
+![Build Status](https://img.shields.io/github/actions/workflow/status/OssFit/FDE_TEST_01/ci.yml?branch=submission/oscar-alatrista)
 [![Coverage Status](https://coveralls.io/repos/github/OssFit/FDE_TEST_01/badge.svg?branch=main)](https://coveralls.io/github/OssFit/FDE_TEST_01?branch=main)
 
 ## 🚀 Live Demo
