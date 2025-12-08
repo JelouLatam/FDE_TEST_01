@@ -52,6 +52,7 @@ model Project {
   comments    Comment[]
 
   @@map("projects")
+  @@index([clientId, status])
 }
 
 model Comment {
