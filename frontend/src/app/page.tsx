@@ -25,28 +25,28 @@ export default function Dashboard() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-background">
       <Navbar />
       <main className="py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold leading-tight text-gray-900">Dashboard</h1>
+          <h1 className="text-3xl font-bold leading-tight text-foreground">Dashboard</h1>
           
           <div className="mt-8">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
 
-              <div className="overflow-hidden rounded-lg bg-white shadow">
+              <div className="overflow-hidden rounded-lg bg-card shadow border border-border">
                 <div className="px-4 py-5 sm:p-6">
-                  <dt className="truncate text-sm font-medium text-gray-500">Total Projects</dt>
-                  <dd className="mt-1 text-3xl font-semibold text-gray-900">{stats?.totalProjects || 0}</dd>
+                  <dt className="truncate text-sm font-medium text-muted-foreground">Total Projects</dt>
+                  <dd className="mt-1 text-3xl font-semibold text-foreground">{stats?.totalProjects || 0}</dd>
                 </div>
               </div>
 
 
               {stats?.projectsByStatus?.map((statusGroup: any) => (
-                 <div key={statusGroup.status} className="overflow-hidden rounded-lg bg-white shadow">
+                 <div key={statusGroup.status} className="overflow-hidden rounded-lg bg-card shadow border border-border">
                  <div className="px-4 py-5 sm:p-6">
-                   <dt className="truncate text-sm font-medium text-gray-500">Status: {statusGroup.status}</dt>
-                   <dd className="mt-1 text-3xl font-semibold text-gray-900">{statusGroup._count.status}</dd>
+                   <dt className="truncate text-sm font-medium text-muted-foreground">Status: {statusGroup.status}</dt>
+                   <dd className="mt-1 text-3xl font-semibold text-foreground">{statusGroup._count.status}</dd>
                  </div>
                </div>
               ))}

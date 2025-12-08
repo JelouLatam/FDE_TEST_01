@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import api from '@/lib/axios';
+import { authService } from '@/services/auth.service';
 import { User } from '@/types';
 import { useRouter } from 'next/navigation';
 
@@ -25,7 +25,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const checkUser = async () => {
     try {
-      const { data } = await api.get('/auth/me');
+      const data = await authService.me();
       setUser(data);
     } catch (error) {
       setUser(null);
@@ -41,7 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     try {
-      await api.post('/auth/logout');
+      await authService.logout();
       setUser(null);
       router.push('/login');
     } catch (error) {

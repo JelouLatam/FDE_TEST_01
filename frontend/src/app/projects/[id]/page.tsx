@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
-import api from '@/lib/axios';
+import { projectsService } from '@/services/projects.service';
 import { Role } from '@/types';
 import { useAuth } from '@/context/AuthContext';
 import CommentList from '@/components/CommentList';
@@ -21,7 +21,7 @@ export default function ProjectDetailPage() {
   const handleDelete = async () => {
     if (!confirm('Are you sure you want to delete this project?')) return;
     try {
-      await api.delete(`/projects/${id}`);
+      await projectsService.delete(id as string);
       router.push('/projects');
     } catch (error) {
       console.error('Failed to delete project', error);
@@ -33,21 +33,21 @@ export default function ProjectDetailPage() {
   if (error || !project) return <div>Project not found</div>;
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-background">
       <Navbar />
       <main className="py-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
            <div className="mb-4">
-            <Link href="/projects" className="text-indigo-600 hover:text-indigo-500">
+            <Link href="/projects" className="text-primary hover:text-primary/80">
               &larr; Back to Projects
             </Link>
           </div>
 
-          <div className="overflow-hidden rounded-lg bg-white shadow">
+          <div className="overflow-hidden rounded-lg bg-card shadow border border-border">
             <div className="px-4 py-5 sm:p-6">
               <div className="md:flex md:items-center md:justify-between">
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">
+                  <h2 className="text-2xl font-bold leading-7 text-foreground sm:truncate sm:text-3xl sm:tracking-tight">
                     {project.name}
                   </h2>
                 </div>
@@ -56,7 +56,7 @@ export default function ProjectDetailPage() {
                     <>
                       <Link
                         href={`/projects/${id}/edit`}
-                        className="inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+                        className="inline-flex items-center rounded-md bg-background px-3 py-2 text-sm font-semibold text-foreground shadow-sm ring-1 ring-inset ring-input hover:bg-muted"
                       >
                         Edit
                       </Link>
@@ -80,7 +80,7 @@ export default function ProjectDetailPage() {
                   }`}>
                   {project.status}
                 </span>
-                <p className="mt-4 text-gray-500">{project.description}</p>
+                <p className="mt-4 text-muted-foreground">{project.description}</p>
               </div>
             </div>
           </div>

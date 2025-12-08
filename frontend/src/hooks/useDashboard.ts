@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import api from '@/lib/axios';
+import { dashboardService } from '@/services/dashboard.service';
 import { useAuth } from '@/context/AuthContext';
 
 export const useDashboard = () => {
@@ -7,10 +7,7 @@ export const useDashboard = () => {
 
   return useQuery({
     queryKey: ['dashboard'],
-    queryFn: async () => {
-      const { data } = await api.get('/dashboard');
-      return data;
-    },
+    queryFn: dashboardService.getStats,
     enabled: !!user,
   });
 };

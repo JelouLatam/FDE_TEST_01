@@ -1,23 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
-import api from '@/lib/axios';
+import { projectsService } from '@/services/projects.service';
 
 export const useProjects = () => {
   return useQuery({
     queryKey: ['projects'],
-    queryFn: async () => {
-      const { data } = await api.get('/projects');
-      return data;
-    },
+    queryFn: projectsService.getAll,
   });
 };
 
 export const useProject = (id: string) => {
   return useQuery({
     queryKey: ['project', id],
-    queryFn: async () => {
-      const { data } = await api.get(`/projects/${id}`);
-      return data;
-    },
+    queryFn: () => projectsService.getOne(id),
     enabled: !!id,
     retry: false,
   });

@@ -12,16 +12,16 @@ export default function ProjectsPage() {
   const { data: projects = [], isLoading } = useProjects();
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-background">
       <Navbar />
       <main className="py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center mb-6">
-            <h1 className="text-3xl font-bold leading-tight text-gray-900">Projects</h1>
+            <h1 className="text-3xl font-bold leading-tight text-foreground">Projects</h1>
             {user?.role === Role.ADMIN && (
               <Link
                 href="/projects/new"
-                className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
               >
                 Create Project
               </Link>
@@ -31,7 +31,7 @@ export default function ProjectsPage() {
           {isLoading ? (
             <div className="text-center py-10">Loading...</div>
           ) : projects.length === 0 ? (
-            <div className="text-center py-10 text-gray-500">No projects found.</div>
+            <div className="text-center py-10 text-muted-foreground">No projects found.</div>
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((project: Project) => (

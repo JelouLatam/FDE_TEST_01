@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Role } from '@/types';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import api from '@/lib/axios';
+import { projectsService } from '@/services/projects.service';
 
 export default function NewProjectPage() {
   const { user, loading } = useAuth();
@@ -19,18 +19,18 @@ export default function NewProjectPage() {
   }, [user, loading, router]);
 
   const handleCreate = async (data: any) => {
-    await api.post('/projects', data);
+    await projectsService.create(data);
     router.push('/projects');
   };
 
   if (loading) return <div>Loading...</div>;
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-background">
       <Navbar />
       <main className="py-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold leading-tight text-gray-900 mb-8">Create New Project</h1>
+          <h1 className="text-3xl font-bold leading-tight text-foreground mb-8">Create New Project</h1>
           <ProjectForm onSubmit={handleCreate} />
         </div>
       </main>
