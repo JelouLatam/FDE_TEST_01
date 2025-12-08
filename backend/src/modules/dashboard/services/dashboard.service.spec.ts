@@ -1,29 +1,30 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { DashboardService } from './dashboard.service';
-import { PrismaService } from '../../prisma/prisma.service';
+
+import { DashboardRepository } from '../repositories/dashboard.repository';
 import { Role } from '@prisma/client';
 
 describe('DashboardService', () => {
   let service: DashboardService;
-  let prismaService: PrismaService;
+  let dashboardRepository: DashboardRepository;
 
-  const mockPrismaService = {
-    project: {
-      count: jest.fn(),
-      groupBy: jest.fn(),
-    },
+  const mockDashboardRepository = {
+    countAllProjects: jest.fn(),
+    countProjectsByClientId: jest.fn(),
+    getProjectsStatusStats: jest.fn(),
+    getProjectsStatusStatsByClientId: jest.fn(),
   };
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         DashboardService,
-        { provide: PrismaService, useValue: mockPrismaService },
+        { provide: DashboardRepository, useValue: mockDashboardRepository },
       ],
     }).compile();
 
     service = module.get<DashboardService>(DashboardService);
-    prismaService = module.get<PrismaService>(PrismaService);
+    dashboardRepository = module.get<DashboardRepository>(DashboardRepository);
   });
 
   it('should be defined', () => {
@@ -32,23 +33,21 @@ describe('DashboardService', () => {
 
   describe('getStats', () => {
     it('should return admin stats', async () => {
-      mockPrismaService.project.count.mockResolvedValue(10);
-      mockPrismaService.project.groupBy.mockResolvedValue([
+      mockDashboardRepository.countAllProjects.mockResolvedValue(10);
+      mockDashboardRepository.getProjectsStatusStats.mockResolvedValue([
         { status: 'ACTIVE', _count: { status: 5 } },
       ]);
 
       const result = await service.getStats({ userId: 'admin', role: Role.ADMIN });
       expect(result.role).toBe('ADMIN');
       expect(result.totalProjects).toBe(10);
-      expect(mockPrismaService.project.count).toHaveBeenCalled();
-      expect(mockPrismaService.project.groupBy).toHaveBeenCalledWith(
-        expect.objectContaining({ by: ['status'] })
-      );
+      expect(mockDashboardRepository.countAllProjects).toHaveBeenCalled();
+      expect(mockDashboardRepository.getProjectsStatusStats).toHaveBeenCalled();
     });
 
     it('should return client stats', async () => {
-      mockPrismaService.project.count.mockResolvedValue(2);
-      mockPrismaService.project.groupBy.mockResolvedValue([
+      mockDashboardRepository.countProjectsByClientId.mockResolvedValue(2);
+      mockDashboardRepository.getProjectsStatusStatsByClientId.mockResolvedValue([
          { status: 'ACTIVE', _count: { status: 2 } },
       ]);
 
@@ -56,9 +55,8 @@ describe('DashboardService', () => {
       expect(result.role).toBe('CLIENT');
       expect(result.totalProjects).toBe(2);
       
-      expect(mockPrismaService.project.count).toHaveBeenCalledWith(
-          expect.objectContaining({ where: { clientId: 'client' } })
-      );
+      expect(mockDashboardRepository.countProjectsByClientId).toHaveBeenCalledWith('client');
+      expect(mockDashboardRepository.getProjectsStatusStatsByClientId).toHaveBeenCalledWith('client');
     });
   });
 });

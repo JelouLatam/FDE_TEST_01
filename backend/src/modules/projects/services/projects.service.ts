@@ -1,7 +1,7 @@
 
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
-import { CreateProjectDto } from './dto/create-project.dto';
-import { ProjectsRepository } from './projects.repository';
+import { CreateProjectDto } from '../dto/create-project.dto';
+import { ProjectsRepository } from '../repositories/projects.repository';
 
 @Injectable()
 export class ProjectsService {

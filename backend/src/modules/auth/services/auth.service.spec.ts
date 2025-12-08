@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthService } from './auth.service';
-import { PrismaService } from '../../prisma/prisma.service';
+import { AuthRepository } from '../repositories/auth.repository';
+
 import { JwtService } from '@nestjs/jwt';
 import { ConflictException, UnauthorizedException } from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
@@ -13,14 +14,13 @@ jest.mock('bcryptjs', () => ({
 
 describe('AuthService', () => {
   let service: AuthService;
-  let prismaService: PrismaService;
+  let authRepository: AuthRepository;
   let jwtService: JwtService;
 
-  const mockPrismaService = {
-    user: {
-      findUnique: jest.fn(),
-      create: jest.fn(),
-    },
+  const mockAuthRepository = {
+    findByEmail: jest.fn(),
+    create: jest.fn(),
+    findClients: jest.fn(),
   };
 
   const mockJwtService = {
@@ -32,13 +32,13 @@ describe('AuthService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AuthService,
-        { provide: PrismaService, useValue: mockPrismaService },
+        { provide: AuthRepository, useValue: mockAuthRepository },
         { provide: JwtService, useValue: mockJwtService },
       ],
     }).compile();
 
     service = module.get<AuthService>(AuthService);
-    prismaService = module.get<PrismaService>(PrismaService);
+    authRepository = module.get<AuthRepository>(AuthRepository);
     jwtService = module.get<JwtService>(JwtService);
   });
 
@@ -55,7 +55,7 @@ describe('AuthService', () => {
         role: 'CLIENT',
       };
       
-      jest.spyOn(prismaService.user, 'findUnique').mockResolvedValue(mockUser as any);
+      jest.spyOn(authRepository, 'findByEmail').mockResolvedValue(mockUser as any);
       (bcrypt.compare as jest.Mock).mockResolvedValue(true);
 
       const result = await service.login({ email: 'test@example.com', password: 'password123' });
@@ -63,7 +63,7 @@ describe('AuthService', () => {
     });
 
     it('should throw UnauthorizedException if user not found', async () => {
-      jest.spyOn(prismaService.user, 'findUnique').mockResolvedValue(null);
+      jest.spyOn(authRepository, 'findByEmail').mockResolvedValue(null);
       await expect(service.login({ email: 'wrong@email.com', password: 'pwd' })).rejects.toThrow(
         UnauthorizedException,
       );
@@ -75,7 +75,7 @@ describe('AuthService', () => {
         email: 'test@example.com',
         passwordHash: 'hashed_pwd',
       };
-      jest.spyOn(prismaService.user, 'findUnique').mockResolvedValue(mockUser as any);
+      jest.spyOn(authRepository, 'findByEmail').mockResolvedValue(mockUser as any);
       (bcrypt.compare as jest.Mock).mockResolvedValue(false);
 
       await expect(service.login({ email: 'test@example.com', password: 'wrong' })).rejects.toThrow(
@@ -86,19 +86,29 @@ describe('AuthService', () => {
 
   describe('register', () => {
     it('should create user and return token', async () => {
-      jest.spyOn(prismaService.user, 'findUnique').mockResolvedValue(null);
+      jest.spyOn(authRepository, 'findByEmail').mockResolvedValue(null);
       const newUser = { id: '1', email: 'new@example.com', role: 'CLIENT' };
-      jest.spyOn(prismaService.user, 'create').mockResolvedValue(newUser as any);
+      jest.spyOn(authRepository, 'create').mockResolvedValue(newUser as any);
 
       const result = await service.register({ email: 'new@example.com', password: '123', name: 'New' });
       expect(result).toEqual({ access_token: 'mock_token' });
     });
 
     it('should throw ConflictException if email exists', async () => {
-      jest.spyOn(prismaService.user, 'findUnique').mockResolvedValue({ id: '1' } as any);
+      jest.spyOn(authRepository, 'findByEmail').mockResolvedValue({ id: '1' } as any);
       await expect(
         service.register({ email: 'exists@example.com', password: '123', name: 'Exists' }),
       ).rejects.toThrow(ConflictException);
+    });
+  });
+  describe('getClients', () => {
+    it('should return list of clients', async () => {
+      const mockClients = [{ id: '1', name: 'Client 1', role: 'CLIENT' }];
+      jest.spyOn(authRepository, 'findClients').mockResolvedValue(mockClients as any);
+
+      const result = await service.getClients();
+      expect(result).toEqual(mockClients);
+      expect(authRepository.findClients).toHaveBeenCalled();
     });
   });
 });

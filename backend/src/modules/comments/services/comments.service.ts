@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CommentsRepository } from './comments.repository';
-import { CreateCommentDto } from './dto/create-comment.dto';
-import { ProjectsService } from '../projects/projects.service';
+import { CommentsRepository } from '../repositories/comments.repository';
+import { CreateCommentDto } from '../dto/create-comment.dto';
+import { ProjectsService } from '../../projects/services/projects.service';
 
 @Injectable()
 export class CommentsService {

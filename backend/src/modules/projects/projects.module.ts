@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { ProjectsService } from './projects.service';
-import { ProjectsController } from './projects.controller';
-import { ProjectsRepository } from './projects.repository';
+import { ProjectsService } from './services/projects.service';
+import { ProjectsController } from './controllers/projects.controller';
+import { ProjectsRepository } from './repositories/projects.repository';
 import { PrismaService } from '../../prisma/prisma.service'; 
 
 @Module({

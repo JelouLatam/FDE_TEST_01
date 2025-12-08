@@ -1,23 +1,22 @@
 import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { PrismaService } from '../../prisma/prisma.service';
-import { LoginDto } from './dto/login.dto';
-import { RegisterDto } from './dto/register.dto';
+
+import { AuthRepository } from '../repositories/auth.repository';
+import { LoginDto } from '../dto/login.dto';
+import { RegisterDto } from '../dto/register.dto';
 import * as bcrypt from 'bcryptjs';
 
 @Injectable()
 export class AuthService {
   constructor(
-    private prisma: PrismaService,
+    private authRepository: AuthRepository,
     private jwtService: JwtService,
   ) {}
 
   async register(registerDto: RegisterDto) {
     const { email, password, name, role } = registerDto;
 
-    const existingUser = await this.prisma.user.findUnique({
-      where: { email },
-    });
+    const existingUser = await this.authRepository.findByEmail(email);
 
     if (existingUser) {
       throw new ConflictException('Email already in use');
@@ -25,13 +24,11 @@ export class AuthService {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = await this.prisma.user.create({
-      data: {
-        email,
-        passwordHash: hashedPassword,
-        name,
-        role,
-      },
+    const user = await this.authRepository.create({
+      email,
+      passwordHash: hashedPassword,
+      name,
+      role,
     });
 
     return this.generateToken(user);
@@ -39,7 +36,7 @@ export class AuthService {
 
   async login(loginDto: LoginDto) {
     const { email, password } = loginDto;
-    const user = await this.prisma.user.findUnique({ where: { email } });
+    const user = await this.authRepository.findByEmail(email);
 
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
@@ -59,5 +56,9 @@ export class AuthService {
     return {
       access_token: this.jwtService.sign(payload),
     };
+  }
+
+  async getClients() {
+    return this.authRepository.findClients();
   }
 }
