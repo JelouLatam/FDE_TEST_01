@@ -41,7 +41,7 @@ I built a production-ready **Client Portal** designed to facilitate communicatio
 
 **Demonstrating Versatility**: Unlike the previous challenge where I utilized a consolidated AWS ecosystem (EC2, Lambda, CloudWatch), for this project I intentionally selected platform-specific solutions to demonstrate versatility in adapting to modern PaaS environments:
 *   **Frontend (Vercel)**: Chosen for its native optimization with Next.js (Edge Network).
-*   **Backend (Render)**: Chosen for zero-downtime deployments and ease of container orchestration.
+*   **Backend (Render)**: Chosen for zero-downtime deployments and ease of container orchestration. *Note: For a mission-critical production environment, strictly serverless platforms like Render Free Tier may encounter "Cold Starts". For lower latency requirements, I would consider paaS solutions like **Railway** or **Heroku (Standard)** which offer persistent dynos.*
 *   **Database (Neon/Postgres)**: Selected for serverless scaling capabilities.
 
 ---
