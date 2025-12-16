@@ -121,7 +121,7 @@ git clone <repo-url>
 cd FDE_TEST_01
 
 # After implementation:
-docker-compose up
+docker-compose up -d --build
 ```
 
 ---
@@ -133,3 +133,20 @@ Make reasonable assumptions and document them. This mirrors real FDE work.
 ---
 
 Good luck!
+
+## run local
+```bash
+cd FDE_TEST_01
+
+# After implementation:
+docker-compose up -d --build
+```
+## testing local box
+http://localhost:3001/
+ user1 role Admin: 
+  mail: admin@portal.com
+  pass: securepassword123
+
+ user2 role Client: 
+  mail: client@portal.com
+  pass: clientpassword 
