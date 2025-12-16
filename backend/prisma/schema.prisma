@@ -1,0 +1,68 @@
+// Defined earlier, but copied here for completeness
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  Admin
+  Client
+}
+
+enum ProjectStatus {
+  active
+  completed
+  on_hold
+}
+
+model User {
+  id            Int      @id @default(autoincrement())  @unique
+  email         String   @unique
+  passwordHash  String
+  name          String
+  role          Role
+  clientId      Int?     // Client ID for users with Role 'Client'
+
+  comments      Comment[]
+  client        Project[]
+ 
+  createdAt     DateTime @default(now())
+ 
+  @@map("users")
+}
+
+model Project {
+  id            Int            @id @default(autoincrement())
+  name          String
+  description   String?
+  status        ProjectStatus  @default(active)
+ 
+  // Relationship: Who the project is assigned to
+  clientId      Int            
+  comments      Comment[]
+ 
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  client        User           @relation(fields: [clientId], references: [id])
+ 
+  @@map("projects")
+}
+
+model Comment {
+  id            Int      @id @default(autoincrement())
+  projectId     Int
+  userId        Int
+  content       String
+ 
+  project       Project  @relation(fields: [projectId], references: [id])
+  user          User     @relation(fields: [userId], references: [id])
+ 
+  createdAt     DateTime @default(now())
+ 
+  @@map("comments")
+}
