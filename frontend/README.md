@@ -1,57 +1,43 @@
-# Frontend Implementation
+# Frontend - Client Portal
 
-## Tech Stack Options
+React + TypeScript + Vite frontend application.
 
-- **Framework:** React, Vue.js, or Next.js
-- **Language:** TypeScript preferred
-- **Build Tool:** Vite recommended
-- **Styling:** Tailwind CSS, CSS Modules, or styled-components
+## Quick Start
 
----
-
-## Required Views
-
-### Public
-- Login page
-- Registration page
-
-### Admin
-- Dashboard (project stats overview)
-- Projects list (all projects)
-- Project detail (with comments)
-- Create/Edit project form
-
-### Client
-- Dashboard (my projects)
-- Project detail (view + comment)
-
-### Shared
-- Profile page (optional)
-- 404 page
-
----
-
-## Key Requirements
-
-- [ ] Protected routes (auth required)
-- [ ] Role-based access (Admin vs Client views)
-- [ ] Form validation
-- [ ] Loading and error states
-- [ ] Mobile responsive
-
----
-
-## Environment Variables
+From project root:
 
 ```bash
-cp .env.example .env
+docker-compose up
 ```
 
----
+Frontend available at http://localhost:5173
 
-## Getting Started
+## Tech Stack
 
-```bash
-npm install
-npm run dev
+- **React 19** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **Tailwind CSS** - Styling
+- **TanStack Query** - Server state management
+- **React Router** - Routing
+- **React Hook Form + Zod** - Form handling and validation
+
+## Project Structure
+
 ```
+frontend/
+├── src/
+│   ├── api/              # API client and hooks
+│   ├── components/       # Reusable components
+│   ├── contexts/         # React contexts (Auth, Query)
+│   ├── features/         # Feature-based modules
+│   ├── hooks/            # Custom hooks
+│   ├── pages/            # Page components
+│   ├── routes/           # Route configuration
+│   └── types/             # TypeScript types
+└── package.json
+```
+
+## Development
+
+The frontend runs in development mode with hot-reload enabled when using Docker Compose.
