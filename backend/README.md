@@ -70,6 +70,34 @@ GET    /api/dashboard        - Stats based on user role
 cp .env.example .env
 ```
 
+Edit `.env` and set `MONGODB_URI` (e.g. `mongodb://localhost:27017/client_portal`).
+
+---
+
+## Getting Started
+
+1. Install dependencies: `npm install`
+2. Ensure MongoDB is running locally (or use a remote URI in `.env`).
+3. Start the server: `npm run dev` (or `npm start`).
+4. Create the first admin user: `POST /api/auth/register` with body `{ "email": "admin@example.com", "password": "yourpassword", "role": "admin" }`.
+
+---
+
+## Testing
+
+Unit/integration tests use Node's built-in test runner and **MongoDB Memory Server** (no real MongoDB required).
+
+```bash
+npm install   # installs supertest + mongodb-memory-server as devDependencies
+npm test     # runs tests in tests/
+```
+
+Tests cover:
+- **Auth:** register (success, validation, duplicate email), login (success, wrong password), GET /api/auth/me
+- **Projects:** list (auth, role filtering), create/update/delete (admin only), validation, GET by id, stats
+- **Comments:** add comment, validation
+- **Dashboard:** admin stats, client assigned count, 401 without token
+
 ---
 
 ## API Documentation
