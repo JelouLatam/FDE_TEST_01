@@ -4,8 +4,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | |
-| **Date** | |
+| **Name** |Breymer Robes |
+| **Date** |15/12/2025 |
 
 ---
 
@@ -14,20 +14,20 @@
 > What are the two main performance bottlenecks in your implementation? How would you address them?
 
 ### Bottleneck 1
+ 
+**What:** implementing react.js I have no experience and 48 hrs it's not enough  
 
-**What:**
+**Why it's a problem:** short time and building real-time and deploy ready app
 
-**Why it's a problem:**
-
-**Solution:**
+**Solution:** learnig reading and udemy course
 
 ### Bottleneck 2
 
-**What:**
+**What:** tailwindcss  
 
-**Why it's a problem:**
+**Why it's a problem:** no experince with it
 
-**Solution:**
+**Solution:** application works after that trying to apply css
 
 ---
 
@@ -35,10 +35,21 @@
 
 > The client asks: "Can we add real-time updates so clients see new comments without refreshing?"
 
-**Recommended approach:**
+**Recommended approach:** base on technology stack used in this project WebSocket it's the better approach  
 
-**How it works:**
+**How it works:**  client server acrh: client sent http request to the server requesting data with special headers
+once stablished, the connection remains open, creating continuous commnucation channel in both-way
+**Why this approach:** node and react support Websocket
 
-**Why this approach:**
+**Trade-offs:**  
+**(Pros)** 
+real time push
+simplify communication
+fewer resouce used
+full duplex communication
 
-**Trade-offs:**
+**(Cons)**
+Debugging DIfficulty
+Infrastructure complexity
+State Management Burden
+

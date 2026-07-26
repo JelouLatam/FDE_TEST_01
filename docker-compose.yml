@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database Service
+  db:
+    image: postgres:14-alpine
+    container_name: client_portal_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-password}
+      POSTGRES_DB: ${DB_NAME:-client_portal}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  # Frontend (React/typescript/Tailwind)
+  client:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: client_portal_frontend
+    restart: always
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./frontend/.env
+    #environment:
+     # VITE_API_URL: http://localhost:3000/api
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+     # - ./app/node_modules
+    depends_on:
+      - api
+   
+  # Backend API Service (Node/Express)
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: client_portal_api
+    restart: always
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    # Mount local source for hot-reloading development
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/package.json:/app/package.json
+      - /app/node_modules
+     # - ./app/node_modules
+    depends_on:
+      - db
+    # Use 'npm run dev' to leverage nodemon and watch files in the container
+    #command: npm run dev
+    command: >
+      sh -c "npm run db:init && npm run dev" 
+
+volumes:
+  postgres_data:
