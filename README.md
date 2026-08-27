@@ -1,135 +1,118 @@
-# Technical Assessment - Forward Deployed Software Engineer
+# Client Portal FDE Challenge
 
-## Overview
+A production-ready Client Portal application engineered with **Scalability**, **Security**, and **Developer Experience** in mind. Designed to demonstrate a Forward Deployed Engineer's ability to deliver robust full-stack solutions under strict timelines.
 
-This assessment evaluates your ability to build production-ready software while demonstrating the problem-solving mindset required for a Forward Deployed Software Engineer (FDE) role.
+![Build Status](https://img.shields.io/github/actions/workflow/status/OssFit/FDE_TEST_01/ci.yml?branch=submission/oscar-alatrista)
+[![Coverage Status](https://coveralls.io/repos/github/OssFit/FDE_TEST_01/badge.svg?branch=main)](https://coveralls.io/github/OssFit/FDE_TEST_01?branch=main)
 
-**Time Limit:** 48 hours
+## 🚀 Live Demo
 
-**What we're looking for:**
-- Build a functional full-stack application
-- Make pragmatic technical decisions
-- Set up containerized development environment
-- Communicate decisions clearly
+Experience the application in a production environment:
 
----
+| Application | URL |
+| :--- | :--- |
+| **Frontend App** | [https://fde-challenge.vercel.app/](https://fde-challenge.vercel.app) |
+| **API Documentation** | [https://fde-test-01.onrender.com/api/docs](https://fde-test-01.onrender.com/api/docs) |
 
-## The Scenario
+> ⚠️ **Demo Note**: The backend is hosted on Render's Free Tier. Please allow **30-50 seconds** for the initial request (Login) to wake up the server. Subsequent requests will be instant.
 
-A client runs a small consulting firm and needs a **Client Portal** to manage their projects and communicate with customers.
+### 🔑 Test Credentials
 
-### Client's Request (verbatim)
+| Role | Email | Password | Access Scope |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@test.com` | `123` | Full access, User Management, Analytics |
+| **Client** | `client@test.com` | `123` | View assigned projects, Commenting |
 
-> "We need a portal where our clients can log in and see their projects. They should be able to see what we're working on and leave comments. Our team needs to manage everything. It should work on phones too."
+## 🛠️ Tech Stack
 
----
+Built with a modern, type-safe, and high-performance stack:
 
-## Core Features
+### **Backend (Robustness & Scale)**
+![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
 
-### 1. Authentication & Authorization
-- User registration and login
-- Two roles: **Admin** (consulting team) and **Client**
-- JWT-based authentication
-- Role-based access control (Admins see all, Clients see only their projects)
+### **Frontend (Performance & UX)**
+![Next.js](https://img.shields.io/badge/Next.js-black?style=for-the-badge&logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![TanStack Query](https://img.shields.io/badge/-TanStack%20Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Axios](https://img.shields.io/badge/axios-671ddf?style=for-the-badge&logo=axios&logoColor=white)
 
-### 2. Project Management
-- **Admin:** Create, read, update, delete projects
-- **Admin:** Assign projects to clients
-- **Admin:** Set project status: `active`, `completed`, `on-hold`
-- **Client:** View assigned projects only
+### **DevOps & Infrastructure**
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white)
+![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white)
+![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
 
-### 3. Comments
-- Add comments to projects
-- Both Admin and Client can comment
-- View comment history on projects
+## ⚡ Quick Start (Local Development)
 
-### 4. Dashboard
-- **Admin:** Overview of all projects by status
-- **Client:** List of their assigned projects
-
-### 5. Mobile Responsive
-- All views functional on mobile devices
-
----
-
-## Technical Requirements
-
-### Backend
-- **Runtime:** Node.js (v18+) or Python (3.10+)
-- **Framework:** Express.js, Fastify, NestJS, FastAPI, or Django
-- **Database:** PostgreSQL or MongoDB
-- **Documentation:** Swagger/OpenAPI at `/api/docs`
-
-### Frontend
-- **Framework:** React, Vue.js, or Next.js
-- **Language:** TypeScript preferred (JavaScript acceptable)
-- **Styling:** Your choice (Tailwind CSS recommended)
-
-### Infrastructure
-- **Docker Compose** for local development
-- Application must start with: `docker-compose up`
-
----
-
-## Analysis Task
-
-Answer these questions in `ANALYSIS.md` (keep responses concise):
-
-1. **What are the two main performance bottlenecks** in your implementation? How would you address them?
-
-2. **The client asks:** *"Can we add real-time updates so clients see new comments without refreshing?"* — Describe your recommended approach and why.
-
----
-
-## Evaluation Criteria
-
-| Criterion | Weight |
-|-----------|--------|
-| **Functionality** | 30% |
-| **Code Quality** | 25% |
-| **Architecture** | 20% |
-| **Docker Setup** | 15% |
-| **Documentation & Analysis** | 10% |
-
-### Bonus Points (up to +20%)
-- Test coverage (+10%)
-- Production deployment with live URL (+5%)
-- CI/CD pipeline (+5%)
-
----
-
-## Deliverables
-
-1. **Source Code** — Working implementation
-2. **README.md** — Updated with setup instructions
-3. **TECHNICAL_DECISIONS.md** — Key decisions explained
-4. **ANALYSIS.md** — Responses to analysis questions
-5. **docker-compose.yml** — One-command local setup
-
-### Submission
-1. Fork this repository
-2. Create branch: `submission/{your-full-name}`
-3. Complete implementation
-4. Open a Pull Request
-
----
-
-## Getting Started
+The entire stack (PostgreSQL, NestJS, React) is containerized. You only need Docker.
 
 ```bash
-git clone <repo-url>
-cd FDE_TEST_01
+# 1. Clone the repository
+git clone https://github.com/oscar-alatrista/fde-test-01.git
+cd fde-test-01
 
-# After implementation:
+# 2. Start services
 docker-compose up
 ```
 
+**Once running:**
+*   **Frontend**: http://localhost:3001
+*   **Backend API**: http://localhost:3000/api
+*   **Swagger Docs**: http://localhost:3000/api/docs
+
+## 🏆 Key Engineering Decisions
+
+This project implements industry-standard patterns to ensure maintainability and security.
+
+### 🛡️ Security First
+*   **HttpOnly Cookies**: Session tokens are stored in secure, HttpOnly cookies instead of LocalStorage to mitigate XSS attacks.
+*   **Strict CORS**: Configured to allow credentials only from trusted origins (Vercel/Localhost).
+*   **RBAC Guards**: Custom NestJS Guards ensuring strict data isolation between Admins and Clients.
+
+### 🏗️ Architecture & Performance
+*   **Modular Backend**: Organized by Domain Modules (Auth, Projects, Comments) rather than technical layers, following Domain-Driven Design principles.
+*   **Repository Pattern**: Decoupled business logic (Services) from data access (Prisma), enabling easier testing and potential ORM swaps.
+*   **Optimized Queries**: Designed with Prisma `include` to prevent N+1 query problems.
+*   **Scalability**: Architected for Server-Side Pagination and Real-Time features (Detailed implementation strategy available in `ANALYSIS.md`).
+
+### 🎨 Frontend Experience
+*   **Service Layer Pattern**: API logic is completely decoupled from React Components/Hooks for better testability.
+*   **TanStack Query**: Implemented for efficient caching, deduping requests, and automatic background refetching.
+*   **Mobile-First Design**: Fully responsive UI built with Tailwind CSS.
+
+## 🧪 Testing Strategy
+
+The project prioritizes tests against a real database environment to guarantee system reliability.
+
+```bash
+# Run Unit Tests
+cd backend
+npm run test
+```
+
+## 📚 Documentation
+
+Detailed breakdown of the thought process behind this solution:
+
+*   [**📄 TECHNICAL_DECISIONS.md**](./TECHNICAL_DECISIONS.md) - Deep dive into stack choices, infrastructure (PaaS vs IaaS), and security trade-offs.
+*   [**📊 ANALYSIS.md**](./ANALYSIS.md) - Responses to the performance analysis and real-time feature request.
+*   [**Backend README**](./backend/README.md) & [**Frontend README**](./frontend/README.md) - Specific setup guides.
+
+## CI/CD Pipeline
+
+This repository includes a GitHub Actions workflow that automatically:
+1.  Installs dependencies.
+2.  Lints the codebase.
+3.  Runs the test suite.
+4.  Uploads coverage reports to Coveralls.
+5.  **Continuous Deployment (CD)**: Automatically deploys the **Frontend to Vercel** and **Backend to Render** upon successful merge to `main`.
+
 ---
 
-## Questions?
-
-Make reasonable assumptions and document them. This mirrors real FDE work.
-
----
-
-Good luck!
+Built by **Oscar Alatrista** — Forward Deployed Engineer Candidate

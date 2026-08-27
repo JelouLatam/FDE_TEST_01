@@ -1,77 +1,116 @@
-# Backend Implementation
+# Client Portal API
 
-## Tech Stack Options
+A robust REST API built with NestJS for the Client Portal application. This backend manages users, projects, comments, and dashboard statistics, providing a secure and scalable foundation for the frontend.
 
-**Node.js**
-- Runtime: Node.js v18+
-- Frameworks: Express.js, Fastify, or NestJS
-- ORM: Prisma, TypeORM, or Sequelize
+## 🚀 Technologies
 
-**Python**
-- Runtime: Python 3.10+
-- Frameworks: FastAPI or Django REST Framework
-- ORM: SQLAlchemy or Django ORM
+*   **Framework**: [NestJS](https://nestjs.com/)
+*   **Database**: PostgreSQL
+*   **ORM**: [Prisma](https://www.prisma.io/)
+*   **Authentication**: JWT (JSON Web Tokens) with HttpOnly cookies
+*   **Documentation**: Swagger (OpenAPI)
+*   **Containerization**: Docker & Docker Compose
 
----
+## 📂 Project Structure
 
-## Required Endpoints
+The project follows a modular architecture using a strict **Layered Architecture** (Controller-Service-Repository) to ensure Separation of Concerns (SoC).
 
-### Authentication
 ```
-POST   /api/auth/register    - User registration
-POST   /api/auth/login       - User login
-GET    /api/auth/me          - Get current user
-```
-
-### Projects
-```
-GET    /api/projects         - List projects (filtered by role)
-POST   /api/projects         - Create project (Admin only)
-GET    /api/projects/:id     - Get project details
-PUT    /api/projects/:id     - Update project (Admin only)
-DELETE /api/projects/:id     - Delete project (Admin only)
-```
-
-### Comments
-```
-GET    /api/projects/:id/comments  - List project comments
-POST   /api/projects/:id/comments  - Add comment
+src/
+├── modules/
+│   ├── auth/
+│   │   ├── controllers/   # Handles HTTP requests (endpoints)
+│   │   ├── services/      # Business logic
+│   │   ├── repositories/  # Database access (Prisma)
+│   │   └── strategies/    # JWT/Passport strategies
+│   ├── projects/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   └── repositories/
+│   ├── comments/
+│   └── dashboard/
+├── prisma/               # Database schema and seeds
+└── main.ts               # Application entry point
 ```
 
-### Dashboard
-```
-GET    /api/dashboard        - Stats based on user role
-```
+### Architectural Layers
 
----
+Each module uses the following layers:
 
-## Database Schema (Suggested)
+1.  **Controllers** (`*.controller.ts`):
+    *   **Responsibility**: Handle incoming HTTP requests, validate input (DTOs), and send responses.
+    *   **Constraint**: They **never** contain business logic or database queries. They delegate work to Services.
+    *   *Example*: `ProjectsController` maps `GET /projects` to `ProjectsService.findAll()`.
 
-**Users:** id, email, password_hash, name, role (admin/client), created_at
+2.  **Services** (`*.service.ts`):
+    *   **Responsibility**: Encapsulate business logic, rules, and calculations.
+    *   **Constraint**: They do not access the database directly; they use Repositories.
+    *   *Example*: `ProjectsService` checks if a user is authorized to view a project before calling `ProjectsRepository`.
 
-**Projects:** id, name, description, status, client_id, created_by, created_at, updated_at
+3.  **Repositories** (`*.repository.ts`):
+    *   **Responsibility**: Handle direct interactions with the database (Prisma Client).
+    *   **Constraint**: They only perform CRUD operations and data retrieval. No complex business logic here.
+    *   *Example*: `ProjectsRepository` executes `prisma.project.findMany()`.
 
-**Comments:** id, project_id, user_id, content, created_at
+## 🛠️ Setup & Installation
 
----
+### Prerequisites
+*   Node.js (v18+)
+*   Docker & Docker Compose
 
-## Security Checklist
+### Running with Docker (Recommended)
 
-- [ ] Passwords hashed (bcrypt/argon2)
-- [ ] JWT with reasonable expiration
-- [ ] Input validation
-- [ ] Role-based access control
-
----
-
-## Environment Variables
+The easiest way to run the entire stack (Backend + Database + Frontend) is using the root `docker-compose.yml`:
 
 ```bash
-cp .env.example .env
+# In the root directory of the repository
+docker-compose up --build
 ```
 
----
+### Local Development
 
-## API Documentation
+1.  **Install Dependencies**:
+    ```bash
+    cd backend
+    npm install
+    ```
 
-Swagger/OpenAPI should be accessible at `/api/docs`
+2.  **Environment Configuration**:
+    Create `.env` using `.env.example`.
+
+3.  **Prisma Setup**:
+    ```bash
+    npx prisma generate
+    npx prisma db push
+    npx prisma db seed
+    ```
+
+4.  **Start Server**:
+    ```bash
+    npm run start:dev
+    ```
+
+## 📚 API Documentation
+
+Swagger UI is available for interactive API documentation and testing.
+
+*   **URL**: `http://localhost:3000/api/docs`
+
+### Pagination
+The `GET /projects` endpoint supports pagination via query parameters:
+*   `page`: Page number (default: 1)
+*   `limit`: Items per page (default: 10)
+*   **Response Format**: `{ data: [...], meta: { total, page, last_page } }`
+
+## 🧪 Testing
+
+The project includes unit tests for Services and Controllers, mocking dependencies to isolate the unit under test.
+
+```bash
+# Run unit tests
+npm run test
+```
+
+## 📝 License
+
+This project is [MIT licensed](LICENSE).
